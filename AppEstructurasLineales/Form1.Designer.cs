@@ -29,6 +29,7 @@ namespace AppEstructurasLineales
             lblCapacidadVuelos = new Label();
             nudCapacidadVuelos = new NumericUpDown();
             btnReiniciarVuelos = new Button();
+            btnPrecargarDatos = new Button();
             tlpVuelosRegistro = new TableLayoutPanel();
             lblCodigoVuelo = new Label();
             txtCodigoVuelo = new TextBox();
@@ -64,7 +65,8 @@ namespace AppEstructurasLineales
             pnlDespachados.SuspendLayout();
             SuspendLayout();
 
-            pnlHeader.BackColor = Color.FromArgb(30, 41, 59);
+            pnlHeader.BackColor = Color.Gainsboro;
+            pnlHeader.BorderStyle = BorderStyle.FixedSingle;
             pnlHeader.Controls.Add(lblSubtituloApp);
             pnlHeader.Controls.Add(lblTituloApp);
             pnlHeader.Dock = DockStyle.Top;
@@ -76,7 +78,7 @@ namespace AppEstructurasLineales
 
             lblTituloApp.AutoSize = true;
             lblTituloApp.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTituloApp.ForeColor = Color.White;
+            lblTituloApp.ForeColor = Color.Black;
             lblTituloApp.Location = new Point(16, 10);
             lblTituloApp.Name = "lblTituloApp";
             lblTituloApp.Size = new Size(415, 25);
@@ -85,14 +87,14 @@ namespace AppEstructurasLineales
 
             lblSubtituloApp.AutoSize = true;
             lblSubtituloApp.Font = new Font("Segoe UI", 9.5F);
-            lblSubtituloApp.ForeColor = Color.FromArgb(203, 213, 225);
+            lblSubtituloApp.ForeColor = Color.DimGray;
             lblSubtituloApp.Location = new Point(16, 37);
             lblSubtituloApp.Name = "lblSubtituloApp";
             lblSubtituloApp.Size = new Size(420, 17);
             lblSubtituloApp.TabIndex = 1;
             lblSubtituloApp.Text = "Simulacion de control de trafico aereo mediante Colas de Prioridad";
 
-            pnlContenido.BackColor = Color.FromArgb(248, 250, 252);
+            pnlContenido.BackColor = SystemColors.Control;
             pnlContenido.Controls.Add(tlpVuelosPrincipal);
             pnlContenido.Dock = DockStyle.Fill;
             pnlContenido.Location = new Point(0, 64);
@@ -119,11 +121,12 @@ namespace AppEstructurasLineales
             tlpVuelosPrincipal.TabIndex = 0;
 
             tlpVuelosConfig.BackColor = Color.White;
-            tlpVuelosConfig.ColumnCount = 6;
+            tlpVuelosConfig.ColumnCount = 7;
             tlpVuelosConfig.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             tlpVuelosConfig.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 215F));
             tlpVuelosConfig.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             tlpVuelosConfig.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 90F));
+            tlpVuelosConfig.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             tlpVuelosConfig.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             tlpVuelosConfig.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tlpVuelosConfig.Controls.Add(lblMemoriaVuelos, 0, 0);
@@ -131,6 +134,7 @@ namespace AppEstructurasLineales
             tlpVuelosConfig.Controls.Add(lblCapacidadVuelos, 2, 0);
             tlpVuelosConfig.Controls.Add(nudCapacidadVuelos, 3, 0);
             tlpVuelosConfig.Controls.Add(btnReiniciarVuelos, 4, 0);
+            tlpVuelosConfig.Controls.Add(btnPrecargarDatos, 5, 0);
             tlpVuelosConfig.Dock = DockStyle.Fill;
             tlpVuelosConfig.Location = new Point(3, 3);
             tlpVuelosConfig.Name = "tlpVuelosConfig";
@@ -143,6 +147,7 @@ namespace AppEstructurasLineales
             lblMemoriaVuelos.Anchor = AnchorStyles.Left;
             lblMemoriaVuelos.AutoSize = true;
             lblMemoriaVuelos.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblMemoriaVuelos.ForeColor = Color.Black;
             lblMemoriaVuelos.Location = new Point(11, 12);
             lblMemoriaVuelos.Name = "lblMemoriaVuelos";
             lblMemoriaVuelos.Size = new Size(115, 17);
@@ -163,6 +168,7 @@ namespace AppEstructurasLineales
             lblCapacidadVuelos.Anchor = AnchorStyles.Left;
             lblCapacidadVuelos.AutoSize = true;
             lblCapacidadVuelos.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCapacidadVuelos.ForeColor = Color.Black;
             lblCapacidadVuelos.Location = new Point(347, 12);
             lblCapacidadVuelos.Name = "lblCapacidadVuelos";
             lblCapacidadVuelos.Size = new Size(76, 17);
@@ -180,18 +186,30 @@ namespace AppEstructurasLineales
             nudCapacidadVuelos.Value = new decimal(new int[] { 10, 0, 0, 0 });
 
             btnReiniciarVuelos.Anchor = AnchorStyles.Left;
-            btnReiniciarVuelos.BackColor = Color.FromArgb(71, 85, 105);
-            btnReiniciarVuelos.FlatAppearance.BorderSize = 0;
-            btnReiniciarVuelos.FlatStyle = FlatStyle.Flat;
+            btnReiniciarVuelos.BackColor = SystemColors.ControlLight;
+            btnReiniciarVuelos.FlatStyle = FlatStyle.Standard;
             btnReiniciarVuelos.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnReiniciarVuelos.ForeColor = Color.White;
+            btnReiniciarVuelos.ForeColor = Color.Black;
             btnReiniciarVuelos.Location = new Point(519, 7);
             btnReiniciarVuelos.Name = "btnReiniciarVuelos";
-            btnReiniciarVuelos.Size = new Size(165, 28);
+            btnReiniciarVuelos.Size = new Size(155, 28);
             btnReiniciarVuelos.TabIndex = 4;
             btnReiniciarVuelos.Text = "Aplicar y Reiniciar";
-            btnReiniciarVuelos.UseVisualStyleBackColor = false;
+            btnReiniciarVuelos.UseVisualStyleBackColor = true;
             btnReiniciarVuelos.Click += btnReiniciarVuelos_Click;
+
+            btnPrecargarDatos.Anchor = AnchorStyles.Left;
+            btnPrecargarDatos.BackColor = SystemColors.ControlLight;
+            btnPrecargarDatos.FlatStyle = FlatStyle.Standard;
+            btnPrecargarDatos.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnPrecargarDatos.ForeColor = Color.Black;
+            btnPrecargarDatos.Location = new Point(680, 7);
+            btnPrecargarDatos.Name = "btnPrecargarDatos";
+            btnPrecargarDatos.Size = new Size(145, 28);
+            btnPrecargarDatos.TabIndex = 5;
+            btnPrecargarDatos.Text = "Precargar Datos";
+            btnPrecargarDatos.UseVisualStyleBackColor = true;
+            btnPrecargarDatos.Click += btnPrecargarDatos_Click;
 
             tlpVuelosRegistro.BackColor = Color.White;
             tlpVuelosRegistro.ColumnCount = 10;
@@ -227,6 +245,7 @@ namespace AppEstructurasLineales
             lblCodigoVuelo.Anchor = AnchorStyles.Left;
             lblCodigoVuelo.AutoSize = true;
             lblCodigoVuelo.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCodigoVuelo.ForeColor = Color.Black;
             lblCodigoVuelo.Location = new Point(11, 15);
             lblCodigoVuelo.Name = "lblCodigoVuelo";
             lblCodigoVuelo.Size = new Size(56, 17);
@@ -244,6 +263,7 @@ namespace AppEstructurasLineales
             lblAerolinea.Anchor = AnchorStyles.Left;
             lblAerolinea.AutoSize = true;
             lblAerolinea.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblAerolinea.ForeColor = Color.Black;
             lblAerolinea.Location = new Point(184, 15);
             lblAerolinea.Name = "lblAerolinea";
             lblAerolinea.Size = new Size(71, 17);
@@ -261,6 +281,7 @@ namespace AppEstructurasLineales
             lblOperacion.Anchor = AnchorStyles.Left;
             lblOperacion.AutoSize = true;
             lblOperacion.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblOperacion.ForeColor = Color.Black;
             lblOperacion.Location = new Point(394, 15);
             lblOperacion.Name = "lblOperacion";
             lblOperacion.Size = new Size(76, 17);
@@ -280,6 +301,7 @@ namespace AppEstructurasLineales
             lblPrioridad.Anchor = AnchorStyles.Left;
             lblPrioridad.AutoSize = true;
             lblPrioridad.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblPrioridad.ForeColor = Color.Black;
             lblPrioridad.Location = new Point(565, 15);
             lblPrioridad.Name = "lblPrioridad";
             lblPrioridad.Size = new Size(69, 17);
@@ -297,35 +319,34 @@ namespace AppEstructurasLineales
             cmbPrioridad.TabIndex = 7;
 
             btnRegistrarVuelo.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            btnRegistrarVuelo.BackColor = Color.FromArgb(37, 99, 235);
-            btnRegistrarVuelo.FlatAppearance.BorderSize = 0;
-            btnRegistrarVuelo.FlatStyle = FlatStyle.Flat;
+            btnRegistrarVuelo.BackColor = SystemColors.ControlLight;
+            btnRegistrarVuelo.FlatStyle = FlatStyle.Standard;
             btnRegistrarVuelo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnRegistrarVuelo.ForeColor = Color.White;
+            btnRegistrarVuelo.ForeColor = Color.Black;
             btnRegistrarVuelo.Location = new Point(751, 9);
             btnRegistrarVuelo.Name = "btnRegistrarVuelo";
             btnRegistrarVuelo.Size = new Size(134, 30);
             btnRegistrarVuelo.TabIndex = 8;
             btnRegistrarVuelo.Text = "Registrar Vuelo";
-            btnRegistrarVuelo.UseVisualStyleBackColor = false;
+            btnRegistrarVuelo.UseVisualStyleBackColor = true;
             btnRegistrarVuelo.Click += btnRegistrarVuelo_Click;
 
             btnDespacharVuelo.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            btnDespacharVuelo.BackColor = Color.FromArgb(15, 118, 110);
+            btnDespacharVuelo.BackColor = SystemColors.ControlLight;
             btnDespacharVuelo.Enabled = false;
-            btnDespacharVuelo.FlatAppearance.BorderSize = 0;
-            btnDespacharVuelo.FlatStyle = FlatStyle.Flat;
+            btnDespacharVuelo.FlatStyle = FlatStyle.Standard;
             btnDespacharVuelo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnDespacharVuelo.ForeColor = Color.White;
+            btnDespacharVuelo.ForeColor = Color.Black;
             btnDespacharVuelo.Location = new Point(891, 9);
             btnDespacharVuelo.Name = "btnDespacharVuelo";
             btnDespacharVuelo.Size = new Size(148, 30);
             btnDespacharVuelo.TabIndex = 9;
             btnDespacharVuelo.Text = "Despachar Siguiente";
-            btnDespacharVuelo.UseVisualStyleBackColor = false;
+            btnDespacharVuelo.UseVisualStyleBackColor = true;
             btnDespacharVuelo.Click += btnDespacharVuelo_Click;
 
-            pnlVuelosEstado.BackColor = Color.FromArgb(241, 245, 249);
+            pnlVuelosEstado.BackColor = Color.WhiteSmoke;
+            pnlVuelosEstado.BorderStyle = BorderStyle.FixedSingle;
             pnlVuelosEstado.Controls.Add(lblEstadoVuelos);
             pnlVuelosEstado.Controls.Add(lblUltimoDespachado);
             pnlVuelosEstado.Controls.Add(lblProximoVuelo);
@@ -338,7 +359,7 @@ namespace AppEstructurasLineales
 
             lblProximoVuelo.AutoSize = true;
             lblProximoVuelo.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblProximoVuelo.ForeColor = Color.FromArgb(15, 23, 42);
+            lblProximoVuelo.ForeColor = Color.Black;
             lblProximoVuelo.Location = new Point(10, 6);
             lblProximoVuelo.Name = "lblProximoVuelo";
             lblProximoVuelo.Size = new Size(216, 17);
@@ -347,7 +368,7 @@ namespace AppEstructurasLineales
 
             lblUltimoDespachado.AutoSize = true;
             lblUltimoDespachado.Font = new Font("Segoe UI", 9F);
-            lblUltimoDespachado.ForeColor = Color.FromArgb(51, 65, 85);
+            lblUltimoDespachado.ForeColor = Color.DimGray;
             lblUltimoDespachado.Location = new Point(10, 26);
             lblUltimoDespachado.Name = "lblUltimoDespachado";
             lblUltimoDespachado.Size = new Size(187, 15);
@@ -356,7 +377,7 @@ namespace AppEstructurasLineales
 
             lblEstadoVuelos.AutoSize = true;
             lblEstadoVuelos.Font = new Font("Segoe UI", 9F);
-            lblEstadoVuelos.ForeColor = Color.FromArgb(71, 85, 105);
+            lblEstadoVuelos.ForeColor = Color.DimGray;
             lblEstadoVuelos.Location = new Point(10, 44);
             lblEstadoVuelos.Name = "lblEstadoVuelos";
             lblEstadoVuelos.Size = new Size(268, 15);
@@ -388,7 +409,7 @@ namespace AppEstructurasLineales
 
             lblTituloColaEspera.Dock = DockStyle.Top;
             lblTituloColaEspera.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblTituloColaEspera.ForeColor = Color.FromArgb(30, 41, 59);
+            lblTituloColaEspera.ForeColor = Color.Black;
             lblTituloColaEspera.Location = new Point(8, 8);
             lblTituloColaEspera.Name = "lblTituloColaEspera";
             lblTituloColaEspera.Size = new Size(555, 26);
@@ -417,7 +438,7 @@ namespace AppEstructurasLineales
 
             lblTituloDespachados.Dock = DockStyle.Top;
             lblTituloDespachados.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblTituloDespachados.ForeColor = Color.FromArgb(30, 41, 59);
+            lblTituloDespachados.ForeColor = Color.Black;
             lblTituloDespachados.Location = new Point(8, 8);
             lblTituloDespachados.Name = "lblTituloDespachados";
             lblTituloDespachados.Size = new Size(451, 26);
@@ -473,6 +494,7 @@ namespace AppEstructurasLineales
         private Label lblCapacidadVuelos;
         private NumericUpDown nudCapacidadVuelos;
         private Button btnReiniciarVuelos;
+        private Button btnPrecargarDatos;
         private TableLayoutPanel tlpVuelosRegistro;
         private Label lblCodigoVuelo;
         private TextBox txtCodigoVuelo;

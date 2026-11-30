@@ -65,6 +65,15 @@ namespace AppEstructurasLineales.Servicios
             return _colaVuelos.ObtenerElementos();
         }
 
+        public void PrecargarDatos()
+        {
+            RegistrarVuelo("VB-104", "VivaAerobus", "Despegue", NivelPrioridad.Regular);
+            RegistrarVuelo("FX-880", "FedEx Cargo", "Despegue", NivelPrioridad.Carga);
+            RegistrarVuelo("DL-215", "Delta", "Aterrizaje", NivelPrioridad.Prioritario);
+            RegistrarVuelo("AM-911", "Aeromexico", "Aterrizaje", NivelPrioridad.Emergencia);
+            RegistrarVuelo("Y4-302", "Volaris", "Despegue", NivelPrioridad.Prioritario);
+        }
+
         private static IColaPrioridad<Vuelo> CrearCola(TipoMemoria tipoMemoria, int capacidad)
         {
             return tipoMemoria == TipoMemoria.Estatica

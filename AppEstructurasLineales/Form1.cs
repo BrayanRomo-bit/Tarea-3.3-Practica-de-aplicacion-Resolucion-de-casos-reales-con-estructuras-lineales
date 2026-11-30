@@ -35,6 +35,20 @@ namespace AppEstructurasLineales
             ActualizarVistaVuelos();
         }
 
+        private void btnPrecargarDatos_Click(object? sender, EventArgs e)
+        {
+            try
+            {
+                _controlTraficoService.PrecargarDatos();
+                ActualizarVistaVuelos();
+            }
+            catch (Exception ex)
+            {
+                ActualizarVistaVuelos();
+                MessageBox.Show(ex.Message, "Aviso de Control de Trafico", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
         private void btnRegistrarVuelo_Click(object? sender, EventArgs e)
         {
             try
